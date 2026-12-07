@@ -3,12 +3,13 @@
 
 ## Project Overview
 
-This project demonstrates the security risks of unauthorized
-JavaScript execution on e-commerce checkout pages and how
-Content Security Policy (CSP) can prevent it.
+This project demonstrates e-commerce web skimming risks
+and their prevention using nonce-based Content Security
+Policy (CSP).
 
-The application runs locally using Python Flask and uses
-synthetic payment information for educational purposes.
+The application was developed using Python Flask and
+operates entirely within a local educational environment
+using synthetic customer and payment information.
 
 ## Course Information
 
@@ -18,11 +19,11 @@ synthetic payment information for educational purposes.
 
 ## Team Members
 
-| Name | Student ID 
+| Name | Student ID |
 |---|---|
-| Mariam Nabil | 231012967 
-| Nourhan Mohammed | 231002713 
-| Yassine Hesham | 231002215
+| Mariam Nabil | 231012967 |
+| Nourhan Mohammed | 231002713 |
+| Yassine Hesham | 231002215 |
 
 ## Technologies
 
@@ -32,18 +33,24 @@ synthetic payment information for educational purposes.
 - CSS
 - JavaScript
 - Content Security Policy (CSP)
+- Python unittest
+- Microsoft Edge Developer Tools
 
 ## Installation
 
-1. Install Python.
-2. Open the project folder in a terminal.
-3. Install the required dependencies:
+Install Python and open the project folder in a terminal.
 
-    python -m pip install -r requirements.txt
+Install the required dependencies:
 
-4. Start the application:
+```bash
+python -m pip install -r requirements.txt
+```
 
-    python app.py
+Start the application:
+
+```bash
+python app.py
+```
 
 ## Demonstration
 
@@ -51,53 +58,76 @@ synthetic payment information for educational purposes.
 
 http://127.0.0.1:5000/vulnerable
 
-Open browser Developer Tools and select Console.
-
-The unauthorized demonstration script executes and
-displays a fixed synthetic payment reference.
+This version demonstrates the risks associated with
+unauthorized JavaScript execution and simulated exposure
+of synthetic customer information.
 
 ### Protected Version
 
 http://127.0.0.1:5000/secure
 
-Open browser Developer Tools and select Console.
-
-The browser blocks the unauthorized script using
-nonce-based Content Security Policy.
-
-The legitimate checkout button continues to work.
+This version implements nonce-based CSP to block
+the unauthorized demonstration script while preserving
+legitimate checkout functionality.
 
 ## Project Structure
 
-    Web-Skimming-Project/
-    ├── app.py
-    ├── templates/
-    │   └── checkout.html
-    ├── static/
-    │   ├── style.css
-    │   ├── checkout.js
-    │   └── skimmer-demo.js
-    ├── screenshots/
-    ├── requirements.txt
-    ├── .gitignore
-    └── README.md
+```text
+Web-Skimming-Project/
+├── app.py
+├── test_security.py
+├── templates/
+│   └── checkout.html
+├── static/
+│   ├── style.css
+│   ├── checkout.js
+│   └── skimmer-demo.js
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-## Results
+## Automated Security Testing
 
-- Unauthorized script execution demonstrated.
-- Nonce-based CSP successfully implemented.
-- Unauthorized script successfully blocked.
-- Legitimate checkout functionality preserved.
+Run the automated tests using:
+
+```bash
+python test_security.py
+```
+
+The test suite contains seven tests covering:
+
+- Vulnerable page availability
+- Protected page availability
+- Absence of CSP in the vulnerable version
+- Presence of CSP in the protected version
+- Nonce matching
+- Nonce uniqueness
+- Unauthorized script verification
+
+## Security Results
+
+| Security Test | Before CSP | After CSP |
+|---|---|---|
+| Unauthorized script execution | Allowed | Blocked |
+| Legitimate script execution | Allowed | Allowed |
+| Checkout functionality | Working | Working |
+| CSP header | Absent | Present |
+| Nonce verification | Disabled | Enabled |
 
 ## Scope and Limitations
 
-This project is a controlled educational simulation.
-It uses fixed synthetic data and does not capture,
-store, or transmit actual payment information.
+This project is a controlled educational proof of concept.
+Only fictional customer and payment information is used.
 
-The application runs exclusively on localhost.
+The application operates exclusively on localhost.
+No real personal or financial information is collected.
+
+The implemented CSP protects against the demonstrated
+unauthorized script but does not guarantee protection
+against all web skimming techniques.
 
 ## Disclaimer
 
-This project was developed for educational purposes
-as part of the CCY4104 Web Security course.
+This project was developed exclusively for educational
+purposes as part of the CCY4104 Web Security course.
