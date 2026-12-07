@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSecure - Checkout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>ShopSecure</h1>
+        <p>Web Security Educational Lab</p>
+    </header>
+
+    <main class="container">
+
+        <div class="checkout">
+            <h2>Checkout</h2>
+            <p>Complete your simulated purchase.</p>
+
+            <div class="warning">
+                Educational lab — use dummy data only.
+            </div>
+
+            <form id="checkout-form">
+
+                <h3>Customer Information</h3>
+
+                <label>Demo Customer Name</label>
+                <input type="text" value="Test Customer" readonly>
+
+                <label>Demo Email</label>
+                <input type="text" value="test@example.com" readonly>
+
+                <h3>Simulated Payment</h3>
+
+                <label>Test Payment Reference</label>
+                <input type="text" value="DEMO-PAYMENT-001" readonly>
+
+                <button type="submit">Place Order</button>
+
+            </form>
+        </div>
+
+        <div class="summary">
+            <h2>Order Summary</h2>
+
+            <p>Wireless Headphones</p>
+            <p>Quantity: 1</p>
+            <hr>
+            <p>Subtotal: $79.99</p>
+            <p>Shipping: $5.00</p>
+            <hr>
+            <h3>Total: $84.99</h3>
+        </div>
+
+    </main>
+
+    <footer>
+        CCY4104 - Web Security Project
+    </footer>
+<script nonce="{{ nonce }}" src="{{ url_for('static', filename='checkout.js') }}"></script>
+    <!-- Simulated unauthorized script for educational testing -->
+<script src="{{ url_for('static', filename='skimmer-demo.js') }}"></script>
+</body>
+</html>
